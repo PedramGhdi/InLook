@@ -1,0 +1,14 @@
+{
+  "name": "inlook",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "workspaces": ["apps/*", "bench"],
+  "scripts": {
+    "dev": "bun --cwd apps/desktop tauri dev",
+    "build": "bun --cwd apps/desktop tauri build",
+    "check": "cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace && bun --cwd apps/desktop run check && bun --cwd bench run check",
+    "bench:engine": "cargo run --release -p inlook-bench --bin engine",
+    "bench:seed": "cargo run --release -p inlook-bench --bin seed -- target/bench-data 50000",
+    "bench:apps": "bun bench/macos/compare.ts"
+  }
+}

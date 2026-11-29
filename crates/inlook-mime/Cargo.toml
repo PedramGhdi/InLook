@@ -1,0 +1,16 @@
+[package]
+name = "inlook-mime"
+description = "Message parsing and HTML sanitizing for InLook"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+mail-parser.workspace = true
+ammonia.workspace = true
+
+[lints]
+workspace = true

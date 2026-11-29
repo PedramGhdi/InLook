@@ -1,0 +1,59 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - uses: Swatinem/rust-cache@v2
+
+      - uses: oven-sh/setup-bun@v2
+
+      - run: bun install --frozen-lockfile
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Lint
+        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+
+      - name: Rust tests
+        run: cargo test --workspace
+
+      - name: Bindings are up to date
+        run: git diff --exit-code -- apps/desktop/src/bindings.ts
+
+      - name: Frontend checks
+        run: bun --cwd apps/desktop run check
+
+      - name: Script checks
+        run: bun --cwd bench run check
+
+      - name: End-to-end
+        run: bun --cwd apps/desktop run e2e
+
+      - name: Engine benchmark
+        run: cargo run --release -p inlook-bench --bin engine -- 50000
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-bench-${{ matrix.os }}
+          path: bench/results/engine-*.csv

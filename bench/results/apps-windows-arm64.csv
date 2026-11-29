@@ -1,0 +1,3 @@
+"app","state","runs","size_mb","launch_ms_median","memory_mb_median","processes","cpu_pct_median"
+"InLook","50,000 generated messages, no account","5","7.6","147","135.3","7","0.62"
+"New Outlook","no account set up, welcome screen","5","79.9","16079","188.3","7","5.16"

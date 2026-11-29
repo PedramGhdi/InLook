@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InLook, a fast desktop mail client built in Rust</title>
+  <meta name="description" content="A desktop mail client for Mac and Windows, built in Rust, that reads from disk first. Measured against Outlook and Apple Mail, method included.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="wordmark" href="./" aria-label="InLook home"><img src="icon.svg" width="36" height="36" alt=""> InLook</a>
+      <nav aria-label="Page">
+        <a href="#race">Speed</a>
+        <a href="#windows">Windows</a>
+        <a href="#status">What works</a>
+        <a href="https://github.com/PedramGhdi/InLook">Source</a>
+      </nav>
+      <a class="btn btn--primary nav__cta" href="https://github.com/PedramGhdi/InLook">Get it on GitHub</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1>Mail that is already open.</h1>
+          <p class="standfirst">A mail client for Mac and Windows, built in Rust, that reads from disk first.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="https://github.com/PedramGhdi/InLook">Get it on GitHub</a>
+            <a class="btn btn--quiet" href="#numbers">See the numbers</a>
+          </div>
+          <p class="hero__note">Rust and Tauri. Early build, free under the GPL.</p>
+        </div>
+        <figure class="shot shot--hero">
+          <img src="shots/inbox.png" width="2360" height="1520" alt="The InLook window: mailboxes on the left, a list of messages, and an open message on the right" fetchpriority="high">
+          <figcaption>A test mailbox of 50,000 generated messages.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="figures" aria-labelledby="figures-head">
+      <div class="container">
+        <h2 id="figures-head" class="visually-hidden">InLook, measured</h2>
+        <dl class="figures__row">
+          <div><dt>App size</dt><dd>6 MB</dd></div>
+          <div><dt>Memory at rest, all processes</dt><dd>93 MB</dd></div>
+          <div><dt>Launch to window, median</dt><dd>404 ms</dd></div>
+          <div><dt>Median search, one word</dt><dd>5 ms</dd></div>
+        </dl>
+        <p class="figures__note">Apple M1 Pro, 16 GB, macOS 27.2, 29 November 2026. Search figure from the engine benchmark.</p>
+      </div>
+    </section>
+
+    <section class="race" id="race" aria-labelledby="race-head">
+      <div class="container">
+        <div class="opens head-split">
+          <h2 id="race-head">From click to window</h2>
+          <p class="standfirst standfirst--small">Median time until each app shows its window. Bars are drawn to scale within each machine.</p>
+        </div>
+        <div class="race__groups">
+          <figure class="race__group">
+            <figcaption>Mac, Apple M1 Pro</figcaption>
+            <ol class="bars">
+              <li class="bar bar--us" style="--w: 28.4%"><span class="bar__name">InLook</span><span class="bar__track"><span class="bar__fill"></span></span><span class="bar__value">404 ms</span></li>
+              <li class="bar" style="--w: 100%"><span class="bar__name">Outlook for Mac</span><span class="bar__track"><span class="bar__fill"></span></span><span class="bar__value">1,425 ms</span></li>
+            </ol>
+          </figure>
+          <figure class="race__group">
+            <figcaption>Windows 11</figcaption>
+            <ol class="bars">
+              <li class="bar bar--us" style="--w: 0.9%"><span class="bar__name">InLook</span><span class="bar__track"><span class="bar__fill"></span></span><span class="bar__value">147 ms</span></li>
+              <li class="bar" style="--w: 100%"><span class="bar__name">New Outlook</span><span class="bar__track"><span class="bar__fill"></span></span><span class="bar__value">16,079 ms</span></li>
+            </ol>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="compare" id="numbers" aria-labelledby="compare-head">
+      <div class="container">
+        <div class="opens head-split">
+          <h2 id="compare-head">Same Mac, three mail apps</h2>
+          <p class="standfirst standfirst--small">InLook and Outlook launched five times each; Apple Mail measured as it was running. Lower is better.</p>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">App</th>
+                <th scope="col" class="num">Size on disk</th>
+                <th scope="col" class="num">Launch to window</th>
+                <th scope="col" class="num">Memory at rest</th>
+                <th scope="col" class="num">Processes</th>
+                <th scope="col" class="num">CPU at rest</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-us">
+                <th scope="row">InLook<small>50,000 generated messages, no account</small></th>
+                <td class="num">6.0 MB</td>
+                <td class="num">404 ms</td>
+                <td class="num">93 MB</td>
+                <td class="num">4</td>
+                <td class="num">0.03%</td>
+              </tr>
+              <tr>
+                <th scope="row">Outlook for Mac<small>No account set up: measured on its welcome screen</small></th>
+                <td class="num">2.5 GB</td>
+                <td class="num">1,425 ms</td>
+                <td class="num">109 MB</td>
+                <td class="num">3</td>
+                <td class="num">0.43%</td>
+              </tr>
+              <tr>
+                <th scope="row">Apple Mail<small>Already open with this Mac’s accounts; web processes not counted</small></th>
+                <td class="num">13 MB</td>
+                <td class="num">not measured</td>
+                <td class="num">154 MB</td>
+                <td class="num">2</td>
+                <td class="num">0.00%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare__note">Neither InLook nor Outlook had an account connected: InLook read 50,000 generated messages from disk, Outlook held none, so both memory figures are floors. Apple Mail was already running, so it has no launch time.</p>
+      </div>
+    </section>
+
+    <section class="windows" id="windows" aria-labelledby="windows-head">
+      <div class="container">
+        <div class="opens head-split">
+          <h2 id="windows-head">Windows, measured</h2>
+          <p class="standfirst standfirst--small">The same code and the same 50,000 messages, against the new Outlook that ships with Windows 11.</p>
+        </div>
+        <figure class="shot shot--windows">
+          <img src="shots/windows.png" width="2364" height="1580" alt="InLook running on Windows 11 with its native title bar, a message selected and a Persian subject in the reading pane" loading="lazy">
+          <figcaption>InLook on Windows 11 on Arm, built from the same code.</figcaption>
+        </figure>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="InLook against new Outlook on Windows">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">App</th>
+                <th scope="col" class="num">Size on disk</th>
+                <th scope="col" class="num">Launch to window</th>
+                <th scope="col" class="num">Memory at rest</th>
+                <th scope="col" class="num">Processes</th>
+                <th scope="col" class="num">CPU at rest</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-us">
+                <th scope="row">InLook<small>50,000 generated messages, no account</small></th>
+                <td class="num">7.6 MB</td>
+                <td class="num">147 ms</td>
+                <td class="num">135 MB</td>
+                <td class="num">7</td>
+                <td class="num">0.62%</td>
+              </tr>
+              <tr>
+                <th scope="row">New Outlook<small>No account set up: measured on its welcome screen</small></th>
+                <td class="num">79.9 MB</td>
+                <td class="num">16,079 ms</td>
+                <td class="num">188 MB</td>
+                <td class="num">7</td>
+                <td class="num">5.16%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare__note">Medians of five launches in a Windows 11 on Arm virtual machine. Memory is Task Manager’s private working set, summed over each app and its WebView2 processes. A virtual machine is slower than a real PC, so read the gap, not the absolute numbers.</p>
+
+        <h3 class="subhead">A published test on a real PC</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="New Outlook against Classic Outlook">
+        <table class="table--plain">
+          <thead>
+            <tr>
+              <th scope="col">Windows Latest, Task Manager</th>
+              <th scope="col" class="num">New Outlook</th>
+              <th scope="col" class="num">Classic Outlook</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Memory at rest</th><td class="num">490 to 636 MB</td><td class="num">117 to 148 MB</td></tr>
+            <tr><th scope="row">Processes</th><td class="num">10</td><td class="num">1</td></tr>
+            <tr><th scope="row">Open a mail from a notification</th><td class="num">about 10 s</td><td class="num">near instant</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="compare__note">Source: <a href="https://www.windowslatest.com/2026/06/15/microsofts-new-outlook-takes-10-seconds-to-do-what-outlook-classic-does-instantly-on-windows/">Windows Latest, 15 June 2026</a>. A <a href="https://www.windowslatest.com/2026/07/29/microsoft-still-cant-make-new-outlook-as-fast-as-classic-but-the-notification-bug-is-less-painful/">July update</a> cut the delay to about five seconds.</p>
+      </div>
+    </section>
+
+    <section class="statement" aria-label="Why InLook exists">
+      <div class="container">
+        <div class="statement__rule"><p class="statement__line">Opening an email should cost what opening a file costs.</p></div>
+      </div>
+    </section>
+
+    <section class="signin-feature" aria-labelledby="signin-head">
+      <div class="container split">
+        <div class="split__text">
+          <h2 id="signin-head" class="opens">Sign in once</h2>
+          <p class="standfirst standfirst--small">The first launch asks for your account, the way any mail app does. Pick a provider, paste an app password, and your newest mail is on this computer.</p>
+          <ul class="facts">
+            <li>Gmail, Yahoo Mail, iCloud Mail, Fastmail, or any IMAP server</li>
+            <li>The password goes to the macOS Keychain or Windows Credential Manager</li>
+            <li>Nothing is saved unless the server accepts the sign-in</li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <img src="shots/signin.png" width="2360" height="1520" alt="The InLook sign-in window listing Gmail, Yahoo Mail, iCloud Mail, Fastmail, Outlook.com and other mail servers" loading="lazy">
+          <figcaption>Outlook.com waits for Microsoft’s own sign-in page, so it says so instead of failing.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="rust" id="rust" aria-labelledby="rust-head">
+      <div class="container">
+        <div class="head-split">
+          <h2 id="rust-head">Rust underneath</h2>
+          <p class="standfirst standfirst--small">Everything that touches your mail is compiled Rust. The window on top is a thin layer of TypeScript.</p>
+        </div>
+        <dl class="loc">
+          <div><dt>Lines of Rust</dt><dd>1,791</dd></div>
+          <div><dt>Lines of TypeScript</dt><dd>912</dd></div>
+        </dl>
+        <ol class="stack" aria-label="The layers of InLook, top to bottom">
+          <li class="stack__layer stack__layer--ts">
+            <span class="stack__name">The window</span>
+            <span class="stack__what">Message list, reader, search field, command palette. React in the system web view.</span>
+            <span class="stack__lang">TypeScript</span>
+          </li>
+          <li class="stack__layer">
+            <span class="stack__name">The bridge</span>
+            <span class="stack__what">Tauri commands with generated, fully typed bindings. Work runs off the main thread.</span>
+            <span class="stack__lang">Rust</span>
+          </li>
+          <li class="stack__layer">
+            <span class="stack__name">inlook-engine</span>
+            <span class="stack__what">Sign-in over IMAP with TLS, fetching the newest mail, passwords in the system keychain.</span>
+            <span class="stack__lang">Rust</span>
+          </li>
+          <li class="stack__layer">
+            <span class="stack__name">inlook-store</span>
+            <span class="stack__what">SQLite in WAL mode, full-text search with FTS5, pages read by keyset in under a millisecond.</span>
+            <span class="stack__lang">Rust</span>
+          </li>
+          <li class="stack__layer">
+            <span class="stack__name">inlook-mime</span>
+            <span class="stack__what">Parses each message. Its HTML cleaner strips scripts and remote tracking images; the reader uses it once full bodies land.</span>
+            <span class="stack__lang">Rust</span>
+          </li>
+        </ol>
+        <p class="compare__note">Counted without blank lines or comments, tests included, generated bindings left out.</p>
+      </div>
+    </section>
+
+    <section class="rows" aria-labelledby="rows-head">
+      <div class="container">
+        <h2 id="rows-head" class="opens">How it stays fast</h2>
+        <ol class="rowlist">
+          <li>
+            <h3>Disk first</h3>
+            <p>Lists, messages and search come from a local SQLite file; sync will fill it in the background.</p>
+            <span class="rowlist__fig">Under 1 ms a page</span>
+          </li>
+          <li>
+            <h3>Both directions</h3>
+            <p>Persian, Arabic and Hebrew mail reads right to left on its own.</p>
+            <span class="rowlist__fig" lang="fa" dir="rtl">جلسه هفته آینده</span>
+          </li>
+          <li>
+            <h3>Nobody in between</h3>
+            <p>InLook talks to your provider directly, with no account or relay of ours.</p>
+            <span class="rowlist__fig"></span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="keys" aria-labelledby="keys-head">
+      <div class="container">
+        <div class="opens head-split">
+          <h2 id="keys-head">Your hands stay on the keys</h2>
+          <p class="standfirst standfirst--small">Every action has a key. Command K finds the rest by name.</p>
+        </div>
+        <dl class="keys__grid">
+          <div><dt><kbd>j</kbd></dt><dd>Next message</dd></div>
+          <div><dt><kbd>k</kbd></dt><dd>Previous message</dd></div>
+          <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd>Clear search</dd></div>
+          <div><dt><kbd>⌘</kbd><kbd>K</kbd></dt><dd>Command palette</dd></div>
+          <div><dt><kbd>⌘</kbd><kbd>B</kbd></dt><dd>Show or hide the sidebar</dd></div>
+        </dl>
+        <p class="compare__note">On Windows, Ctrl takes the place of Command.</p>
+      </div>
+    </section>
+
+    <section class="showcase" aria-labelledby="showcase-head">
+      <div class="container">
+        <div class="head-split">
+          <h2 id="showcase-head">Search that keeps up</h2>
+          <p class="standfirst standfirst--small">Results change with every letter. Three letters are usually enough.</p>
+        </div>
+        <figure class="shot shot--wide">
+          <img src="shots/search.png" width="2360" height="1520" alt="InLook searching for a Persian word, with matching messages listed right to left" loading="lazy">
+          <figcaption>Searching in Persian.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="status" id="status" aria-labelledby="status-head">
+      <div class="container">
+        <h2 id="status-head" class="opens">What works today</h2>
+        <div class="status__grid">
+          <div>
+            <h3>Works now</h3>
+            <ul class="checklist">
+              <li>Sign-in over IMAP, with your newest 200 messages brought in</li>
+              <li>A local store with full-text search, Persian included</li>
+              <li>The three-pane window, keyboard and command palette</li>
+              <li>Builds for macOS and for Windows on Arm, tested on both</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Next</h3>
+            <ul class="checklist checklist--next">
+              <li>Full message bodies and attachments in the reader</li>
+              <li>Sending, replies and an outbox you can undo</li>
+              <li>Live sync, so new mail arrives without asking</li>
+              <li>Microsoft sign-in for Outlook.com, then calendars</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="method" aria-labelledby="method-head">
+      <div class="container method__grid">
+        <h2 id="method-head" class="opens">How we measured</h2>
+        <div class="method__text">
+          <p>The script, <a href="https://github.com/PedramGhdi/InLook/blob/main/bench/macos/compare.ts"><code>bench/macos/compare.ts</code></a>, starts each app, waits for its window, lets it settle for 20 seconds, then reads memory and CPU for 30.</p>
+          <p>Memory is the Activity Monitor figure, summed over the app, its helpers and the web processes it started; for Apple Mail, web processes are not counted.</p>
+          <p>InLook ran on 50,000 generated messages, Apple Mail on the accounts already on this Mac, and Outlook with no account at all. Read it as what each app costs to keep open, not a lab result.</p>
+          <p>On Windows, <a href="https://github.com/PedramGhdi/InLook/blob/main/bench/windows/compare.ps1"><code>bench/windows/compare.ps1</code></a> waits for each app’s largest visible window, then sums Task Manager’s private working set over the app and every process it started.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-head">
+      <div class="container faq__grid">
+        <h2 id="faq-head" class="opens">Questions</h2>
+        <dl class="faq__list">
+          <div><dt>Why an app password?</dt><dd>Gmail, Yahoo and iCloud only let outside mail apps in with one. It’s a separate password you can revoke at any time without touching your main one.</dd></div>
+          <div><dt>Where does my mail go?</dt><dd>Into a SQLite file on your computer. InLook has no server and no account of its own.</dd></div>
+          <div><dt>Does it run on Windows?</dt><dd>Yes. The same code builds for Windows, and the full end-to-end suite passes on Windows 11 on Arm.</dd></div>
+          <div><dt>What does it cost?</dt><dd>Nothing. It’s free software under the GNU GPL, and the code is on GitHub.</dd></div>
+          <div><dt>Why Rust?</dt><dd>The slow parts of a mail client are sync, storage, parsing and search. Rust compiles them to native code with no garbage collector to pause the app, and its compiler rules out whole classes of memory bugs.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="close">
+      <div class="container close__grid">
+        <div class="close__mark">
+          <img src="icon.svg" width="96" height="96" alt="">
+          <h2>Build it from source</h2>
+          <p class="standfirst standfirst--small">Sign-in, search and the window work today on Mac and Windows. Sending is next.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn--primary btn--onink" href="https://github.com/PedramGhdi/InLook">Get it on GitHub</a>
+          <a class="btn btn--quiet btn--onink-quiet" href="https://github.com/PedramGhdi/InLook#build">Build steps</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__mark"><img src="icon.svg" width="44" height="44" alt=""> InLook</p>
+      <p>Free software under the <a href="https://github.com/PedramGhdi/InLook/blob/main/LICENSE">GNU GPL, version 3 or later</a>. Source on <a href="https://github.com/PedramGhdi/InLook">GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

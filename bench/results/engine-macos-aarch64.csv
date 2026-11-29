@@ -1,0 +1,8 @@
+operation,messages,runs,p50_ms,p95_ms,max_ms
+import (msg/s),50000,1,8907,,
+first page (200 rows),50000,200,0.091,0.102,55.336
+page 50 (200 rows),50000,200,0.505,0.575,0.833
+search: one word,50000,200,4.784,5.868,12.862
+search: two words,50000,200,5.302,6.242,12.672
+search: prefix,50000,200,4.825,5.648,9.411
+search: Persian,50000,200,12.915,14.177,20.645
