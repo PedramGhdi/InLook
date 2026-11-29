@@ -1,0 +1,37 @@
+[package]
+name = "inlook-desktop"
+description = "InLook desktop app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[lib]
+# Separate lib name so the bin and lib don't clash on Windows (cargo#8519).
+name = "inlook_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+inlook-engine.workspace = true
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde.workspace = true
+specta.workspace = true
+thiserror.workspace = true
+tauri-specta = { version = "=2.0.0-rc.29", features = ["derive", "typescript"] }
+specta-typescript = "=0.0.15"
+
+[dev-dependencies]
+tauri = { version = "2", features = ["test"] }
+
+[lints]
+workspace = true
+
+[features]
+# Runs the script in INLOOK_E2E_SCRIPT inside the main window. Never enabled in release bundles.
+e2e = []
