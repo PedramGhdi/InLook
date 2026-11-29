@@ -1,0 +1,4 @@
+app,mode,runs,bundle_mb,launch_ms_median,launch_ms_min,launch_ms_max,footprint_mb_median,processes,idle_cpu_pct_median
+InLook,launched,5,6.0,404,362,571,93.2,4,0.03
+Apple Mail,running,1,12.8,,,,153.7,2,0.00
+Microsoft Outlook,launched,5,2590.2,1425,1139,2331,109.0,3,0.43

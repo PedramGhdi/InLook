@@ -1,0 +1,16 @@
+[package]
+name = "inlook-bench"
+description = "Corpus generator and engine benchmarks for InLook"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+inlook-engine.workspace = true
+
+[lints]
+workspace = true
