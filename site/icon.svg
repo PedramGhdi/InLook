@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="InLook">
+  <title>InLook</title>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2d34"/>
+      <stop offset="1" stop-color="#15161b"/>
+    </linearGradient>
+  </defs>
+  <!-- Body on Apple's 824px grid inside the 1024 canvas -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#ground)"/>
+  <rect x="100.5" y="100.5" width="823" height="823" rx="184.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+  <!-- An envelope already opened: the flap folded back, a dot in the opening -->
+  <g fill="none" stroke="#ece8df" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M272 468 L512 300 L752 468"/>
+    <path d="M272 468 V688 Q272 732 316 732 H708 Q752 732 752 688 V468"/>
+    <path d="M272 476 L512 640 L752 476"/>
+  </g>
+  <circle cx="512" cy="468" r="44" fill="#ece8df"/>
+</svg>
