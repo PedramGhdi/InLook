@@ -1,0 +1,23 @@
+# Rust
+/target/
+
+# JavaScript
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Tauri
+apps/desktop/src-tauri/gen/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local data
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+.env
+.env.*

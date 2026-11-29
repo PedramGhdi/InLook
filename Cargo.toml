@@ -1,0 +1,41 @@
+[workspace]
+resolver = "3"
+members = ["apps/desktop/src-tauri", "crates/*", "bench"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/PedramGhdi/InLook"
+authors = ["Pedram Ghaderi"]
+
+[workspace.dependencies]
+inlook-mime = { path = "crates/inlook-mime" }
+inlook-store = { path = "crates/inlook-store" }
+inlook-engine = { path = "crates/inlook-engine" }
+mail-parser = "1.0"
+ammonia = "4.2"
+rusqlite = { version = "0.43", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+specta = { version = "=2.0.0-rc.28", features = ["derive"] }
+async-imap = { version = "0.12", default-features = false, features = ["runtime-tokio"] }
+async-native-tls = { version = "0.5", default-features = false, features = ["runtime-tokio"] }
+tokio = { version = "1", features = ["net", "rt", "macros", "time"] }
+futures = "0.3"
+keyring = "4.2"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "warn"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
