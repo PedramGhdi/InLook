@@ -6,6 +6,8 @@ A desktop mail client for macOS and Windows, built in Rust, that reads your mail
 
 Site: [pedramghdi.github.io/InLook](https://pedramghdi.github.io/InLook/)
 
+Download: [0.1.0 for Mac and Windows](https://github.com/PedramGhdi/InLook/releases/tag/v0.1.0)
+
 InLook keeps your mail in a local database and reads from it first, so opening a message never waits on the network.
 
 ## Built in Rust
