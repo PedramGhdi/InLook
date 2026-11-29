@@ -1,0 +1,26 @@
+[package]
+name = "inlook-engine"
+description = "Accounts, sync and the local action queue for InLook"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+inlook-mime.workspace = true
+inlook-store.workspace = true
+thiserror.workspace = true
+async-imap.workspace = true
+async-native-tls.workspace = true
+tokio.workspace = true
+futures.workspace = true
+keyring.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread"] }
+async-imap.workspace = true
+
+[lints]
+workspace = true
